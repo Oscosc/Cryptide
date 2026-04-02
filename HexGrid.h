@@ -2,6 +2,7 @@
 
 #include <iostream>
 #include <iomanip>
+#include <array>
 
 // Using odd-q system (impaires shiftée vers le bas)
 
@@ -63,6 +64,14 @@ public:
 
     HexGrid() {}
 
+    HexGrid(const T (&grid)[WIDTH][HEIGHT]) {
+        for (int x = 0; x < WIDTH; ++x) {
+            for (int y = 0; y < HEIGHT; ++y) {
+                m_grid[x][y] = grid[x][y];
+            }
+        }
+    }
+
     HexGrid(const T defaultValue) {
         for(int x = 0; x < width(); x++)
             for(int y = 0; y < height(); y++)
@@ -119,6 +128,26 @@ public:
         return result;
     }
 
+    auto rotate() const {
+        HexGrid<T, HEIGHT, WIDTH> result;
+
+        for(int x = 0; x < WIDTH; x++)
+            for(int y = 0; y < HEIGHT; y++)
+                result.m_grid[HEIGHT - y - 1][x] = this->m_grid[x][y];
+        
+        return result;
+    }
+
+    auto invert() const {
+        HexGrid<T, WIDTH, HEIGHT> result;
+
+        for(int x = 0; x < WIDTH; x++)
+            for(int y = 0; y < HEIGHT; y++)
+                result.m_grid[WIDTH - x - 1][HEIGHT - y - 1] = this->m_grid[x][y];
+        
+        return result;
+    }
+
     friend std::ostream& operator<<(std::ostream& os, const HexGrid& grid) {
         for (int x = 0; x < WIDTH; x += 2)
             os << ((x == 0) ? " ___" : "     ___");
@@ -165,5 +194,5 @@ public:
 
 private:
 
-    T m_grid[WIDTH][HEIGHT];
+    std::array<std::array<T, HEIGHT>, WIDTH> m_grid;
 };
