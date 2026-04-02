@@ -10,6 +10,9 @@ struct OddQCoord;
 struct CubeCoord {
     int q, r, s;
 
+    CubeCoord() {}
+    CubeCoord(int q, int r, int s) : q(q), r(r), s(s) {}
+
     CubeCoord TopLeft()  { return CubeCoord(q-1, r,   s+1); }
     CubeCoord TopTop()   { return CubeCoord(q,   r-1, s+1); }
     CubeCoord TopRight() { return CubeCoord(q+1, r-1, s  ); }
@@ -22,6 +25,9 @@ struct CubeCoord {
 
 struct OddQCoord {
     int x, y;
+
+    OddQCoord() {}
+    OddQCoord(int x, int y) : x(x), y(y) {}
 
     OddQCoord TopLeft()  { return cube().TopLeft().oddQ(); }
     OddQCoord TopTop()   { return cube().TopTop().oddQ(); }
@@ -75,6 +81,44 @@ public:
     const int width() const { return WIDTH; }
     const int height() const { return HEIGHT; }
 
+    template<int B_WIDTH>
+    auto concatHorizontaly(const HexGrid<T, B_WIDTH, HEIGHT>& other) const 
+    {
+        HexGrid<T, WIDTH + B_WIDTH, HEIGHT> result;
+
+        for (int x = 0; x < WIDTH; ++x) {
+            for (int y = 0; y < HEIGHT; ++y) {
+                result.m_grid[x][y] = this->m_grid[x][y];
+            }
+        }
+
+        for (int x = 0; x < B_WIDTH; ++x) {
+            for (int y = 0; y < HEIGHT; ++y) {
+                result.m_grid[x + WIDTH][y] = other.m_grid[x][y];
+            }
+        }
+
+        return result;
+    }
+
+    template<int B_HEIGHT>
+    auto concatVerticaly(const HexGrid<T, WIDTH, B_HEIGHT>& other) const 
+    {
+        HexGrid<T, WIDTH, HEIGHT + B_HEIGHT> result;
+
+        for (int x = 0; x < WIDTH; ++x) {
+            for (int y = 0; y < HEIGHT; ++y) {
+                result.m_grid[x][y] = this->m_grid[x][y];
+            }
+
+            for (int y = 0; y < B_HEIGHT; ++y) {
+                result.m_grid[x][HEIGHT + y] = other.m_grid[x][y];
+            }
+        }
+
+        return result;
+    }
+
     friend std::ostream& operator<<(std::ostream& os, const HexGrid& grid) {
         for (int x = 0; x < WIDTH; x += 2)
             os << ((x == 0) ? " ___" : "     ___");
@@ -116,6 +160,8 @@ public:
         
         return os << '\n';
     }
+
+    template<typename U, int W, int H> friend class HexGrid;
 
 private:
 
