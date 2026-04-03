@@ -2,28 +2,44 @@
 
 #include <iostream>
 
-enum Terrain {
+enum class Terrain {
+    None,
     Lake,
     Mountain,
     Forest,
     Swamp,
     Desert
 };
+const std::string TERRAIN_NAMES[6] =
+    {"None", "Lake", "Mountain", "Forest", "Swamp", "Desert"};
 
-enum Territory {
+enum class Territory {
     None,
     Puma,
-    Bear
+    Bear,
+    Both
 };
+const std::string TERRITORY_NAMES[6] =
+    {"None", "Puma", "Bear", "Animal"};
 
+
+const std::string COLOR_NAMES[6] = {"None", "Blue", "Green", "White", "Black"};
+const std::string TYPE_NAMES[6] = {"Structure", "Standing stone", "Abandonned camp"};
 struct Structure {
-    enum Color { Blue, Green, White, Black };
-    enum Type  { None, StandingStone, AbandonedCamp};
+    enum class Color { None, Blue, Green, White, Black };
+    enum class Type  { None, StandingStone, AbandonedCamp };
 
     Color color;
     Type type;
+
+    Structure() {}
+    Structure(Color c, Type t) : color(c), type(t) {}
+
+    const std::string name() const {
+        return COLOR_NAMES[static_cast<int>(color)] + " " + TYPE_NAMES[static_cast<int>(type)];
+    }
 };
-const Structure EMPTY = {Structure::Color::Blue, Structure::Type::None};
+const Structure EMPTY = {Structure::Color::None, Structure::Type::None};
 
 /**
  * @brief Class representing a Hex cell of Cryptide board.
@@ -35,7 +51,7 @@ class Cell
 {
 public:
     
-    Terrain terrain = Lake;
+    Terrain terrain = Terrain::Lake;
     Territory territory;
     Structure structure;
 
@@ -49,11 +65,11 @@ public:
 
     int colorCode() const {
         switch(terrain) {
-            case Lake:      return 36;
-            case Mountain : return 33;
-            case Forest :   return 92;
-            case Swamp :    return 95;
-            case Desert :   return 93;
+            case Terrain::Lake:      return 36;
+            case Terrain::Mountain : return 33;
+            case Terrain::Forest :   return 92;
+            case Terrain::Swamp :    return 95;
+            case Terrain::Desert :   return 93;
         }
         return 0;
     }
