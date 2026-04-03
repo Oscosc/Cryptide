@@ -2,8 +2,8 @@
 #include "Cell.h"
 #include "GameStatics.h"
 
-Cell indexMapping(int x, int y, int width, int height) {
-    return Cell((Terrain)((x+y) % 5));
+void indexMapping(Cell& cell, int x, int y) {
+    cell.value = y * 100 + x;
 }
 
 int main()
@@ -14,14 +14,20 @@ int main()
 
     auto finalBoard = line1.concatVerticaly(line2.concatVerticaly(line3));
 
+    finalBoard.map(indexMapping);
+
     std::cout << finalBoard;
 
-    std::cout << ForestOrSwamp << std::endl;
-    std::cout << OneToAnimals << std::endl;
-    std::cout << OneToLake << std::endl;
-    std::cout << TwoToAbandonedCamp << std::endl;
-    std::cout << TwoToBear << std::endl;
-    std::cout << ThreeToBlack << std::endl;
+    for (auto clue : ALL_POSITIVES_CLUES)
+        std::cout << clue << std::endl;
+
+    auto nghbs = finalBoard.neighborhood(OddQCoord(5, 5).cube(), 1);
+    for (const Cell* c : nghbs)
+        std::cout << c->value << " : " << TERRAIN_NAMES[static_cast<int>(c->terrain)] << std::endl;
+
+    Clue test = !ThreeToBlue;
+    bool testResult = match(OddQCoord(5, 5).cube(), test, finalBoard);
+    std::cout << "Does 505 is " << test << " ? " << (testResult ? "YES" : "NO") << std::endl;
 
     return 0;
 }

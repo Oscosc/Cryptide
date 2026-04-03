@@ -3,6 +3,10 @@
 #include <iostream>
 #include <iomanip>
 #include <array>
+#include <vector>
+#include <algorithm>
+
+#include "Clue.h"
 
 // Using odd-q system (impaires shiftée vers le bas)
 
@@ -148,6 +152,38 @@ public:
         return result;
     }
 
+    void map(void (*mapFunc)(T& val, int x, int y)) {
+        for(int x = 0; x < WIDTH; x++)
+            for(int y = 0; y < HEIGHT; y++)
+                mapFunc(m_grid[x][y], x, y);
+    }
+
+    std::vector<const T*> neighborhood(CubeCoord center, int size) const {
+        std::vector<const T*> results;
+        results.reserve(3 * size * (size + 1) + 1);
+
+        for (int deltaQ = -size; deltaQ <= size; deltaQ++) {
+            int rMin = std::max(-size, -deltaQ - size);
+            int rMax = std::min(size, -deltaQ + size);
+
+            for (int deltaR = rMin; deltaR <= rMax; deltaR++) {
+                int deltaS = -deltaQ - deltaR;
+
+                CubeCoord targetCube = {
+                    center.q + deltaQ,
+                    center.r + deltaR,
+                    center.s + deltaS
+                };
+                OddQCoord target = targetCube.oddQ();
+
+                if(target.x >= 0 && target.x < WIDTH && target.y >= 0; target.y < HEIGHT)
+                    results.push_back(&m_grid[target.x][target.y]);
+            }
+        }
+
+        return results;
+    }
+
     friend std::ostream& operator<<(std::ostream& os, const HexGrid& grid) {
         for (int x = 0; x < WIDTH; x += 2)
             os << ((x == 0) ? " ___" : "     ___");
@@ -156,7 +192,7 @@ public:
         for (int y = 0; y < HEIGHT; ++y) {
             for (int x = 0; x < WIDTH; ++x) {
                 if (x % 2 == 0) {
-                    os << "/" << std::setw(3) << grid.m_grid[x][y] << "\\";
+                    os << "/" << grid.m_grid[x][y] << "\\";
                 } else {
                     if (y == 0) {
                         os << "___";
@@ -172,7 +208,7 @@ public:
                 if (x % 2 == 0) {
                     os << "\\___/";
                 } else {
-                    os << std::setw(3) << grid.m_grid[x][y];
+                    os << grid.m_grid[x][y];
                     if (x == WIDTH - 1) os << "\\";
                 }
             }
@@ -196,3 +232,44 @@ private:
 
     std::array<std::array<T, HEIGHT>, WIDTH> m_grid;
 };
+
+
+template<int WIDTH, int HEIGHT>
+inline bool match(CubeCoord coord, const Clue& clue, const HexGrid<Cell, WIDTH, HEIGHT>& grid) {
+    auto nghb = grid.neighborhood(coord, clue.distance);
+
+    if(clue.terrainA != Terrain::None && !containsTerrain(nghb, clue.terrainA))
+        return clue.neg ? true : false;
+    
+    if(clue.terrainB != Terrain::None && !containsTerrain(nghb, clue.terrainA))
+        return clue.neg ? true : false;
+    
+    if(clue.territory != Territory::None && !containsTerritory(nghb, clue.territory))
+        return clue.neg ? true : false;
+    
+    if(clue.structure != Structure::EMPTY && !containsStructure(nghb, clue.structure))
+        return clue.neg ? true : false;
+
+    return clue.neg ? false : true;
+}
+
+inline bool containsTerrain(const std::vector<const Cell*>& nghb, Terrain terrain) {
+    for (const Cell* c : nghb) {
+        if (c->terrain == terrain) return true;
+    }
+    return false;
+}
+
+inline bool containsTerritory(const std::vector<const Cell*>& nghb, Territory territory) {
+    for (const Cell* c : nghb) {
+        if (c->territory == territory) return true;
+    }
+    return false;
+}
+
+inline bool containsStructure(const std::vector<const Cell*>& nghb, Structure structure) {
+    for (const Cell* c : nghb) {
+        if (c->structure.is(structure)) return true;
+    }
+    return false;
+}
