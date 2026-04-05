@@ -71,27 +71,36 @@ class Cell
 public:
     int value = 0; // TMP
     
-    Terrain terrain = Terrain::Lake;
+    Terrain terrain;
     Territory territory;
     Structure structure;
 
-    Cell() {}
-    Cell(Terrain terrain) : terrain(terrain) {}
+    Cell() : terrain(Terrain::None), territory(Territory::None), structure(Structure::EMPTY) {}
+    Cell(Terrain terrain) : terrain(terrain), territory(Territory::None), structure(Structure::EMPTY) {}
+    Cell(Terrain terrain, Territory territory) : terrain(terrain), territory(territory), structure(Structure::EMPTY) {}
 
     friend std::ostream& operator<<(std::ostream& os, const Cell& cell) {
         os << "\033[" << cell.colorCode() << "m" << std::setw(3) << cell.value <<"\033[m";
         return os;
     }
 
-    int colorCode() const {
-        switch(terrain) {
-            case Terrain::Lake:      return 36;
-            case Terrain::Mountain : return 33;
-            case Terrain::Forest :   return 92;
-            case Terrain::Swamp :    return 95;
-            case Terrain::Desert :   return 93;
+    std::string colorCode() const {
+        std::string output;
+
+        switch (territory) {
+            case Territory::Bear: output += std::to_string(100) + ";"; break;
+            case Territory::Puma: output += std::to_string(101) + ";"; break;
         }
-        return 0;
+
+        switch (terrain) {
+            case Terrain::Lake:      output += std::to_string(36); break;
+            case Terrain::Mountain : output += std::to_string(33); break;
+            case Terrain::Forest :   output += std::to_string(92); break;
+            case Terrain::Swamp :    output += std::to_string(95); break;
+            case Terrain::Desert :   output += std::to_string(93); break;
+        }
+
+        return output;
     }
 
 private:

@@ -13,16 +13,16 @@ HexGrid<Cell, 6, 3> Board1({
     {Cell(Terrain::Lake),     Cell(Terrain::Swamp),    Cell(Terrain::Swamp)},
     {Cell(Terrain::Lake),     Cell(Terrain::Swamp),    Cell(Terrain::Swamp)},
     {Cell(Terrain::Lake),     Cell(Terrain::Lake),     Cell(Terrain::Desert)},
-    {Cell(Terrain::Lake),     Cell(Terrain::Desert),   Cell(Terrain::Desert)},
-    {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Desert)},
-    {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Forest)}
+    {Cell(Terrain::Lake),     Cell(Terrain::Desert),   Cell(Terrain::Desert, Territory::Bear)},
+    {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Desert, Territory::Bear)},
+    {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Forest, Territory::Bear)}
 });
 
 
 HexGrid<Cell, 6, 3> Board2({
-    {Cell(Terrain::Swamp),    Cell(Terrain::Swamp),    Cell(Terrain::Swamp)},
-    {Cell(Terrain::Forest),   Cell(Terrain::Swamp),    Cell(Terrain::Mountain)},
-    {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Mountain)},
+    {Cell(Terrain::Swamp, Territory::Puma),    Cell(Terrain::Swamp),    Cell(Terrain::Swamp)},
+    {Cell(Terrain::Forest, Territory::Puma),   Cell(Terrain::Swamp),    Cell(Terrain::Mountain)},
+    {Cell(Terrain::Forest, Territory::Puma),   Cell(Terrain::Forest),   Cell(Terrain::Mountain)},
     {Cell(Terrain::Forest),   Cell(Terrain::Desert),   Cell(Terrain::Mountain)},
     {Cell(Terrain::Forest),   Cell(Terrain::Desert),   Cell(Terrain::Mountain)},
     {Cell(Terrain::Forest),   Cell(Terrain::Desert),   Cell(Terrain::Desert)}
@@ -30,8 +30,8 @@ HexGrid<Cell, 6, 3> Board2({
 
 
 HexGrid<Cell, 6, 3> Board3({
-    {Cell(Terrain::Swamp),    Cell(Terrain::Swamp),    Cell(Terrain::Mountain)},
-    {Cell(Terrain::Swamp),    Cell(Terrain::Swamp),    Cell(Terrain::Mountain)},
+    {Cell(Terrain::Swamp),    Cell(Terrain::Swamp, Territory::Puma),    Cell(Terrain::Mountain, Territory::Puma)},
+    {Cell(Terrain::Swamp),    Cell(Terrain::Swamp, Territory::Puma),    Cell(Terrain::Mountain)},
     {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Mountain)},
     {Cell(Terrain::Forest),   Cell(Terrain::Mountain), Cell(Terrain::Mountain)},
     {Cell(Terrain::Forest),   Cell(Terrain::Lake),     Cell(Terrain::Lake)},
@@ -45,7 +45,7 @@ HexGrid<Cell, 6, 3> Board4({
     {Cell(Terrain::Mountain), Cell(Terrain::Mountain), Cell(Terrain::Desert)},
     {Cell(Terrain::Mountain), Cell(Terrain::Lake),     Cell(Terrain::Forest)},
     {Cell(Terrain::Mountain), Cell(Terrain::Lake),     Cell(Terrain::Forest)},
-    {Cell(Terrain::Mountain), Cell(Terrain::Lake),     Cell(Terrain::Forest)}
+    {Cell(Terrain::Mountain), Cell(Terrain::Lake, Territory::Puma),     Cell(Terrain::Forest, Territory::Puma)}
 });
 
 
@@ -54,19 +54,21 @@ HexGrid<Cell, 6, 3> Board5({
     {Cell(Terrain::Swamp),    Cell(Terrain::Desert),   Cell(Terrain::Desert)},
     {Cell(Terrain::Swamp),    Cell(Terrain::Desert),   Cell(Terrain::Lake)},
     {Cell(Terrain::Mountain), Cell(Terrain::Lake),     Cell(Terrain::Lake)},
-    {Cell(Terrain::Mountain), Cell(Terrain::Mountain), Cell(Terrain::Lake)},
-    {Cell(Terrain::Mountain), Cell(Terrain::Mountain), Cell(Terrain::Lake)}
+    {Cell(Terrain::Mountain), Cell(Terrain::Mountain), Cell(Terrain::Lake, Territory::Bear)},
+    {Cell(Terrain::Mountain), Cell(Terrain::Mountain, Territory::Bear), Cell(Terrain::Lake, Territory::Bear)}
 });
 
 
 HexGrid<Cell, 6, 3> Board6({
-    {Cell(Terrain::Desert),   Cell(Terrain::Mountain), Cell(Terrain::Mountain)},
+    {Cell(Terrain::Desert, Territory::Bear),   Cell(Terrain::Mountain, Territory::Bear), Cell(Terrain::Mountain)},
     {Cell(Terrain::Desert),   Cell(Terrain::Mountain), Cell(Terrain::Lake)},
     {Cell(Terrain::Swamp),    Cell(Terrain::Swamp),    Cell(Terrain::Lake)},
     {Cell(Terrain::Swamp),    Cell(Terrain::Swamp),    Cell(Terrain::Lake)},
     {Cell(Terrain::Swamp),    Cell(Terrain::Forest),   Cell(Terrain::Lake)},
     {Cell(Terrain::Forest),   Cell(Terrain::Forest),   Cell(Terrain::Forest)}
 });
+
+HexGrid<Cell, 6, 3> BOARDS[] = {Board1, Board2, Board3, Board4, Board5, Board6};
 
 
 // ------------------------------------------------------------------
