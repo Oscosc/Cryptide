@@ -88,8 +88,8 @@ public:
                 m_grid[x][y] = map(x, y, WIDTH, HEIGHT);
     }
 
-    T& operator[](int idx) { return m_grid[idx]; }
-    const T& operator[](int idx) const { return m_grid[idx]; }
+    std::array<T, HEIGHT>& operator[](int idx) { return m_grid[idx]; }
+    const std::array<T, HEIGHT>& operator[](int idx) const { return m_grid[idx]; }
 
     const int width() const { return WIDTH; }
     const int height() const { return HEIGHT; }
