@@ -21,7 +21,7 @@ int main()
             << TERRITORY_NAMES[static_cast<int>(c->territory)] << std::endl;
 
     Clue test = ThreeToBlue;
-    bool testResult = match(OddQCoord(5, 7).cube(), test, finalBoard);
+    bool testResult = test.match(OddQCoord(5, 7).cube(), finalBoard);
     std::cout << "Does 705 is " << test << " ? " << (testResult ? "YES" : "NO") << std::endl;
 
     return 0;

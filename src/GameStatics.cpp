@@ -1,13 +1,8 @@
-#pragma once
-
-#include "Cell.h"
-#include "Clue.h"
-#include "HexGrid.h"
+#include "GameStatics.h"
 
 // ------------------------------------------------------------------
 // 6 PLATEAUX DE BASE A COMBINER (NOMBRE EN HAUT A DROITE)
 // ------------------------------------------------------------------
-
 
 HexGrid<Cell, 6, 3> Board1({
     {Cell(Terrain::Lake),     Cell(Terrain::Swamp),    Cell(Terrain::Swamp)},
